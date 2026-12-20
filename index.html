@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>病理生理学期末冲刺复习网 · 电子科技大学医学院</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="head-top">
+        <div class="brand">
+          <h1>
+            病理生理学期末冲刺复习网
+            <span class="badge">UESTC 医学院</span>
+            <span class="badge badge-amber">12章课件 + 9讲录音 + 82张PPT原题</span>
+          </h1>
+          <p class="sub">单选 · 判断 · 名词解释 · 简答 · 压轴病例分析 ｜ 本地自动保存刷题进度与错题本</p>
+        </div>
+        <div class="stats" id="global-stats">
+          <span class="pill" id="stat-done">真题 0/119</span>
+          <span class="pill ok" id="stat-acc">正确率 --</span>
+          <span class="pill danger" id="stat-wrong">错题 0</span>
+          <span class="pill amber" id="stat-terms">名解 0/32</span>
+          <button class="btn-ghost" id="btn-reset" title="清空本地进度">重置</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="audio">🔥 录音划重点</button>
+        <button class="tab" data-tab="quiz">🎯 随堂真题库 <span class="tab-count" id="tab-quiz-count">119</span></button>
+        <button class="tab" data-tab="chapters">📚 12章对比表</button>
+        <button class="tab" data-tab="subjective">📝 名解与简答</button>
+        <button class="tab" data-tab="cases">🩺 压轴病例 <span class="tab-count">10</span></button>
+        <button class="tab" data-tab="abg">🧮 血气速判器</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- TAB 1: 录音划重点 -->
+    <section class="panel active" id="panel-audio">
+      <div class="hero-grid" id="audio-exam-format"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>🎯 老师亲口“不考 / 减负”清单</h2>
+          <p class="muted">来自 13.4 小时课堂录音原话核实，帮你在最后冲刺阶段把精力花在刀刃上</p>
+        </div>
+        <button class="btn-outline" id="toggle-skip">收起/展开</button>
+      </div>
+      <div class="skip-grid" id="audio-skip-list"></div>
+
+      <div class="section-head" style="margin-top:26px;">
+        <div>
+          <h2>⚠️ 20 条极高危避坑纠偏榜（老师反复强调最易做错）</h2>
+          <p class="muted">点击每条卡片右上角可标记“已避坑”，刷新不丢失</p>
+        </div>
+        <div class="row" id="trap-filter-row"></div>
+      </div>
+      <div class="trap-grid" id="audio-traps"></div>
+    </section>
+
+    <!-- TAB 2: 随堂真题库 -->
+    <section class="panel" id="panel-quiz">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="row" id="quiz-type-filters">
+            <button class="chip active" data-qtype="all">全部题型</button>
+            <button class="chip" data-qtype="mcq">单项选择题</button>
+            <button class="chip" data-qtype="tf">判断题</button>
+          </div>
+          <div class="row" id="quiz-status-filters">
+            <button class="chip active" data-qstatus="all">全部</button>
+            <button class="chip" data-qstatus="unanswered">未做</button>
+            <button class="chip" data-qstatus="wrong">错题本</button>
+            <button class="chip" data-qstatus="starred">收藏</button>
+          </div>
+          <div class="row">
+            <input type="search" id="quiz-search" class="search" placeholder="搜索题干/解析（如 U波、AG）" />
+            <button class="btn-outline" id="btn-shuffle">🔀 乱序</button>
+            <button class="btn-primary" id="btn-mock-exam">⏱️ 35题全真模考</button>
+          </div>
+        </div>
+        <div class="chapter-chips" id="quiz-chapter-filters"></div>
+      </div>
+
+      <!-- 模考状态条（仅模考时显示） -->
+      <div class="mock-banner hidden" id="mock-banner">
+        <div>
+          <strong>⏱️ 期末限时全真模考进行中</strong>（25单选 + 10判断，共35分）
+          <span class="mock-timer" id="mock-timer">30:00</span>
+        </div>
+        <div class="row">
+          <span id="mock-progress">已答 0/35</span>
+          <button class="btn-primary" id="btn-submit-mock">交卷阅卷</button>
+          <button class="btn-outline" id="btn-exit-mock">退出模考</button>
+        </div>
+      </div>
+      <div class="mock-result hidden" id="mock-result"></div>
+
+      <div class="quiz-list" id="quiz-list"></div>
+    </section>
+
+    <!-- TAB 3: 12章对比表 -->
+    <section class="panel" id="panel-chapters">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="row" id="chapter-part-filters">
+            <button class="chip active" data-part="all">全部 12 章</button>
+            <button class="chip" data-part="第一部分">第一部分：基本病理过程</button>
+            <button class="chip" data-part="第二部分">第二部分：水电酸碱</button>
+            <button class="chip" data-part="第三部分">第三部分：四大器官衰竭</button>
+          </div>
+          <div class="row">
+            <label class="toggle-label">
+              <input type="checkbox" id="blur-mode-toggle" />
+              <span>🙈 开启“遮字盲测”模式（点击色块显答案）</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="chapters-stack" id="chapters-list"></div>
+    </section>
+
+    <!-- TAB 4: 名解与简答 -->
+    <section class="panel" id="panel-subjective">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="row">
+            <button class="chip active" data-subtab="terms">必背名词解释（32个）</button>
+            <button class="chip" data-subtab="shorts">高频简答题（14道）</button>
+          </div>
+          <div class="row" id="terms-extra-controls">
+            <label class="toggle-label">
+              <input type="checkbox" id="only-hot-terms" />
+              <span>🔥 只看老师点名必考 / 随堂原题</span>
+            </label>
+            <button class="btn-outline" id="btn-toggle-all-defs">全部展开/收起答案</button>
+          </div>
+        </div>
+      </div>
+      <div id="subjective-terms-view" class="terms-grid"></div>
+      <div id="subjective-shorts-view" class="shorts-stack hidden"></div>
+    </section>
+
+    <!-- TAB 5: 压轴病例分析 -->
+    <section class="panel" id="panel-cases">
+      <div class="templates-box">
+        <h3>🧭 压轴病例分析 4 套万能答题模板</h3>
+        <div class="templates-grid" id="case-templates"></div>
+      </div>
+      <div class="cases-stack" id="cases-list"></div>
+    </section>
+
+    <!-- TAB 6: 动脉血气四步速判器 -->
+    <section class="panel" id="panel-abg">
+      <div class="abg-layout">
+        <div class="card abg-input-card">
+          <h2>🧮 动脉血气与酸碱四步速判器</h2>
+          <p class="muted">输入化验单数值，或一键载入老师课堂原版病例，自动完成四步推理与 AG 核算。</p>
+          <div class="preset-row">
+            <span class="muted" style="font-size:.82rem;">一键载入真题：</span>
+            <button class="chip" data-preset="copd_mix">COPD呼酸+高AG代酸</button>
+            <button class="chip" data-preset="ckd_met">慢肾衰代酸</button>
+            <button class="chip" data-preset="pe_resp">肺栓塞Ⅰ型呼衰</button>
+            <button class="chip" data-preset="vomit_alk">剧烈呕吐代碱</button>
+          </div>
+          <div class="abg-form">
+            <label>pH <small>(7.35–7.45)</small><input type="number" step="0.01" id="in-ph" value="7.24" /></label>
+            <label>PaCO₂ <small>(33–46 mmHg)</small><input type="number" step="0.5" id="in-paco2" value="65" /></label>
+            <label>PaO₂ <small>(正常 ~100 mmHg)</small><input type="number" step="1" id="in-pao2" value="45" /></label>
+            <label>AB / HCO₃⁻ <small>(22–27 mmol/L)</small><input type="number" step="0.1" id="in-ab" value="38" /></label>
+            <label>SB <small>(22–27 mmol/L)</small><input type="number" step="0.1" id="in-sb" value="36" /></label>
+            <label>Na⁺ <small>(135–145 mmol/L)</small><input type="number" step="0.5" id="in-na" value="138" /></label>
+            <label>Cl⁻ <small>(98–106 mmol/L)</small><input type="number" step="0.5" id="in-cl" value="82" /></label>
+            <label>K⁺ <small>(3.5–5.5 mmol/L)</small><input type="number" step="0.1" id="in-k" value="5.8" /></label>
+          </div>
+          <button class="btn-primary" id="btn-calc-abg" style="width:100%;margin-top:14px;">立即四步判读</button>
+        </div>
+
+        <div class="card abg-result-card" id="abg-output"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>病理生理学期末复习助手 · 严格基于电子科技大学医学院 12 章原版课件、9 讲课堂录音与 82 张随堂 PPT 题目整理 · 仅供期末课程学习自测，不作为临床诊疗依据</p>
+    </div>
+  </footer>
+
+  <script src="data-audio.js"></script>
+  <script src="data-quiz.js"></script>
+  <script src="data-chapters.js"></script>
+  <script src="data-subjective.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
