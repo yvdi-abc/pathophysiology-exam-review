@@ -159,6 +159,11 @@
     switchTab("quiz");
     startMockExam();
   });
+  document.getElementById("btn-home-feishu").addEventListener("click", () => {
+    switchTab("cram");
+    const fBtn = document.querySelector('[data-cram="feishu"]');
+    if (fBtn) fBtn.click();
+  });
 
   // ===== TAB 2: Learn (精讲知识点) =====
   function renderLearn() {
@@ -354,12 +359,56 @@
         <p>${richText(s.detail)}</p>
       </div>
     `).join("");
+
+    // 5. Feishu Supplement & 2024-2026 Past Exams
+    const fs = window.FEISHU_SUPPLEMENT;
+    if (fs) {
+      document.getElementById("feishu-content").innerHTML = `
+        <div class="deep-tip" style="margin-bottom:16px;">
+          <strong>📎 外部补充来源声明：</strong>${fs.meta.credit}
+          <a href="${fs.meta.url}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:800;margin-left:6px;">打开原飞书文档 ↗</a>
+        </div>
+        <div class="section-bar" style="margin-top:8px;">
+          <h3>🏆 2024–2026 电子科技大学医学院历年期末真题回忆（4 套）</h3>
+        </div>
+        <div class="shorts-stack" style="margin-bottom:22px;">
+          ${fs.pastExams.map(ex => `
+            <div class="short-card">
+              <div class="trap-top">
+                <div class="row">
+                  <strong style="font-size:1rem;">${ex.year}</strong>
+                  <span class="tag ${ex.badge.includes("必重点") ? "tag-danger" : "tag-gold"}">${ex.badge}</span>
+                </div>
+                <span class="muted">${ex.structure}</span>
+              </div>
+              <ul class="short-points" style="margin-top:10px;">
+                ${ex.items.map(it => `<li><strong>【${it.type}】</strong>${richText(it.content)}</li>`).join("")}
+              </ul>
+            </div>
+          `).join("")}
+        </div>
+        <div class="section-bar">
+          <h3>📚 飞书文档深度补充考点（补齐教材细节，注明来源）</h3>
+        </div>
+        <div class="shorts-stack">
+          ${fs.extraNotes.map(n => `
+            <div class="short-card">
+              <span class="tag tag-primary">${n.chapter}</span>
+              <h3 style="margin-top:6px;">${n.title}</h3>
+              <ul class="short-points" style="margin-top:8px;">
+                ${n.points.map(p => `<li>${richText(p)}</li>`).join("")}
+              </ul>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
   }
 
   document.querySelectorAll("[data-cram]").forEach(b => b.addEventListener("click", () => {
     const t = b.dataset.cram;
     document.querySelectorAll("[data-cram]").forEach(x => x.classList.toggle("active", x === b));
-    ["traps", "numbers", "mnemonics", "intel"].forEach(v => {
+    ["traps", "numbers", "mnemonics", "intel", "feishu"].forEach(v => {
       document.getElementById(`cram-view-${v}`).classList.toggle("hidden", v !== t);
     });
   }));
