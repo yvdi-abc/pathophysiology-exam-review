@@ -29,10 +29,10 @@
   function richText(str) {
     if (!str) return "";
     return str
-      .replace(/\[\[红:([^\]]+)\]\]/g, '<span class="hl-red">$1</span>')
-      .replace(/\[\[金:([^\]]+)\]\]/g, '<span class="hl-gold">$1</span>')
-      .replace(/\[\[绿:([^\]]+)\]\]/g, '<span class="hl-green">$1</span>')
-      .replace(/\[\[蓝:([^\]]+)\]\]/g, '<span class="hl-blue">$1</span>')
+      .replace(/\[\[(?:红|red):([^\]]+)\]\]/gi, '<span class="hl-red">$1</span>')
+      .replace(/\[\[(?:金|gold):([^\]]+)\]\]/gi, '<span class="hl-gold">$1</span>')
+      .replace(/\[\[(?:绿|green):([^\]]+)\]\]/gi, '<span class="hl-green">$1</span>')
+      .replace(/\[\[(?:蓝|blue):([^\]]+)\]\]/gi, '<span class="hl-blue">$1</span>')
       .replace(/\{\{([^}]+)\}\}/g, '<span class="kw" tabindex="0">$1</span>')
       .replace(/`([^`]+)`/g, '<span class="hl-blue">$1</span>')
       .replace(/【([^】]+)】/g, '<strong>【$1】</strong>');
@@ -216,9 +216,26 @@
             </div>
           ` : ""}
 
-          ${enrich.deepTip ? `<div class="deep-tip"><strong>💡 老师精讲 · 一句话听懂本质：</strong>${richText(enrich.deepTip)}</div>` : ""}
+          ${enrich.deepTip ? `<div class="deep-tip"><strong>💡 一句话先抓本质：</strong>${richText(enrich.deepTip)}</div>` : ""}
 
-          <div class="ch-summary"><strong>📌 核心纲要：</strong>${richText(c.summary)}</div>
+          ${(window.DEEP_LECTURES && window.DEEP_LECTURES[c.id]) ? `
+            <div class="deep-section">
+              <div class="deep-sec-title">🎓 名师逐点精讲（彻底听懂“为什么”，不靠死背）</div>
+              <div class="deep-list">
+                ${window.DEEP_LECTURES[c.id].map(lec => `
+                  <div class="deep-card">
+                    <div class="deep-card-head">
+                      <span class="tag tag-primary">${lec.tag}</span>
+                      <span class="deep-card-title">${lec.title}</span>
+                    </div>
+                    ${lec.body.map(p => `<p>${richText(p)}</p>`).join("")}
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          <div class="ch-summary"><strong>📌 核心纲要（可配合遮字盲测）：</strong>${richText(c.summary)}</div>
 
           <div class="table-wrap">
             <table>
